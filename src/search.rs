@@ -1337,7 +1337,7 @@ fn eval_correction(td: &ThreadData, ply: isize) -> i32 {
 fn update_correction_histories(td: &mut ThreadData, depth: i32, diff: i32, ply: isize) {
     let stm = td.board.side_to_move();
     let corrhist = td.corrhist();
-    let bonus = (142 * depth * diff / 128).clamp(-4771, 3001);
+    let bonus = ((142 - 50 * (diff > 0) as i32) * depth * diff / 128).clamp(-3800, 3800);
 
     corrhist.pawn.update(stm, td.board.pawn_key(), bonus);
 
